@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from contf.cli import main
 from contf.sam_features import PATTERNS, TIKTOK_LEAD_CHARS, TRACKS, extract
-from contf.sam_library import Observation, Video, assess, baseline, compare, evidence_direction, pattern_library
+from contf.sam_library import Observation, Video, assess, baseline, compare, evidence_direction, pattern_library, write_json
 from contf.sam_score import score_track
 
 
@@ -72,6 +72,18 @@ class FeaturesTest(unittest.TestCase):
 
 
 class BuildTest(unittest.TestCase):
+    def test_json_uses_lf_even_with_windows_text_defaults(self):
+        class WindowsTextPath(type(Path())):
+            def open(self, mode="r", buffering=-1, encoding=None, errors=None, newline=None):
+                if mode == "w" and newline is None:
+                    newline = "\r\n"
+                return super().open(mode, buffering, encoding, errors, newline)
+
+        with TemporaryDirectory() as tmp:
+            output = WindowsTextPath(tmp) / "synthetic.json"
+            write_json(output, {"synthetic": 1})
+            self.assertEqual(output.read_bytes(), b'{\n  "synthetic": 1\n}\n')
+
     def test_median_and_display_edges(self):
         rows = [video("synthetic", i, v, 10) for i, v in enumerate([100] * 8 + [300, 400])]
         rows.extend(video("small", i, 500) for i in range(9))
