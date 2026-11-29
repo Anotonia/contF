@@ -104,7 +104,9 @@ def text_lead(track, text):
     clean = " ".join(re.sub(r"(?<!\w)[#@][\w.]+", " ", clean).split())
     if track == "tiktok" and len(clean) > TIKTOK_LEAD_CHARS:
         head = clean[:TIKTOK_LEAD_CHARS]
-        clean = head if clean[TIKTOK_LEAD_CHARS].isspace() else head.rsplit(" ", 1)[0] if " " in head else ""
+        if re.match(r"\w", clean[TIKTOK_LEAD_CHARS]):
+            head = re.sub(r"\w+$", "", head)
+        clean = head.rstrip()
     return clean
 
 

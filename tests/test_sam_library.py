@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from contf.cli import main
-from contf.sam_features import PATTERNS, TRACKS, extract
+from contf.sam_features import PATTERNS, TIKTOK_LEAD_CHARS, TRACKS, extract
 from contf.sam_library import Observation, Video, assess, baseline, compare, evidence_direction, pattern_library
 from contf.sam_score import score_track
 
@@ -31,6 +31,13 @@ class FeaturesTest(unittest.TestCase):
     def test_statement_spelling_variants(self):
         for title in ("How to read a cash-flow statement", "Read a Profit & Loss Statement"):
             self.assertTrue(extract("youtube_long", title, None)["statements_as_tools"])
+
+    def test_tiktok_lead_keeps_complete_word_before_punctuation(self):
+        statement = " balance sheet"
+        lead = "x" * (TIKTOK_LEAD_CHARS - len(statement)) + statement
+        for suffix in ("!", " next"):
+            self.assertTrue(extract("tiktok", lead + suffix, None)["statements_as_tools"])
+        self.assertFalse(extract("tiktok", lead + "s", None)["statements_as_tools"])
 
     def test_purchase_without_business_context_is_not_an_owner_origin(self):
         for caption in ("I bought a pair of shoes", "I sold my old couch"):
