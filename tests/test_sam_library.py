@@ -28,6 +28,17 @@ def cohort(positive=True):
 
 
 class FeaturesTest(unittest.TestCase):
+    def test_purchase_without_business_context_is_not_an_owner_origin(self):
+        for caption in ("I bought a pair of shoes", "I sold my old couch"):
+            self.assertFalse(extract("tiktok", caption, None)["owner_origin_story"])
+        self.assertTrue(extract("tiktok", "I bought a furniture business", None)["owner_origin_story"])
+
+    def test_build_deliverable_needs_a_project_being_built(self):
+        for title in ("Making a workshop budget", "Making good money from a desk job"):
+            self.assertFalse(extract("youtube_long", title, None)["named_build_deliverable"])
+        for title in ("Building the Ultimate Hybrid Workholding Bench", "The Nicest Table I’ve Ever Built"):
+            self.assertTrue(extract("youtube_long", title, None)["named_build_deliverable"])
+
     def test_specific_workshop_and_cash_tags(self):
         tags = extract("youtube_long", "I built a table from scrap wood — but profit isn’t cash", 600)
         for pattern in ("first_person_build", "named_build_deliverable", "material_constraint",

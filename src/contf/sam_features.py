@@ -24,9 +24,16 @@ CASH = r"\b(?:cash|cashflow|liquidity|working capital|bank balance|cash reserves
 BOOKS = r"\b(?:accounts? receivable|general ledger|journal entr(?:y|ies)|accruals?|balance sheet|bank statement|chart of accounts|bookkeep\w*|quickbooks|income statement|cash flow statement|invoic\w*)\b"
 MAKER = r"\b(?:furniture|woodwork\w*|wood|wooden|cabinet\w*|table|workbench|dresser|chair|epoxy|resin|desk|jig|miter saw|router|chisel|lumber|table\s?saw|hand plane|sand(?:er|ing)|workshop|shop|tool\w*)\b"
 PROJECT = r"\b(?:table|chair|bench|workbench|dresser|cabinet\w*|shelf|shelves|desk|jig|furniture|workshop|bookshelf|bed frame|wooden|woodwork\w*)\b"
+BUILD_DELIVERABLE = (
+    rf"\b(?:build\w*|built|mak(?:e|es|ing)|made|construct\w*|assembl\w*)\s+"
+    rf"(?:(?!(?:at|for|from|in|of|on|out|to|with|money|profit)\b)[\w$£€,'-]+\s+){{0,5}}"
+    rf"{PROJECT}(?!\s+(?:budgets?|costs?|expenses?|jobs?|plans?|pricing|quotes?)\b)"
+    rf"|{PROJECT}\s+(?:build\b|from scratch\b|(?:i|we)(?:'ve)? (?:ever )?(?:built|made)\b)"
+)
 NEGATIVE_TURN = r"\b(?:collapse\w*|failed|bankrupt\w*|insolven\w*|went bust|went under|liquidat\w*|downfall|shut down|went wrong|lost everything|blew up|default\w*)\b"
 MONEY = r"(?:(?:[$£€]|\busd\s*)\s*\d|\b\d+(?:\.\d+)?\s*(?:million|billion|dollars|pounds)\b)"
-BUSINESS = r"\b(?:business|company|founder|entrepreneur|startup|start-up|side hustle|shop|owner|farm|restaurant|store|saas|agency|brand|customer|sales|revenue|profit|margin|income|earn\w*|bought|sold)\b"
+BUSINESS_CONTEXT = r"\b(?:business|company|founder|entrepreneur|startup|start-up|side hustle|shop|owner|farm|restaurant|store|saas|agency|brand|customer|sales|revenue|profit|margin|income|earn\w*)\b"
+BUSINESS = rf"(?:{BUSINESS_CONTEXT}|\b(?:bought|sold)\b)"
 COMPARE = r"\b(?:vs\.?|versus|but|isn['’]?t|not the same|difference between|different from|doesn['’]?t mean)\b"
 
 
@@ -59,7 +66,7 @@ PATTERNS = (
     Pattern("first_person_build", "workshop", "第一人称把一个东西做出来",
             (PROJECT, r"\b(?:i|we)\s+(?:built|made|build|make|turned|designed|crafted|finished|restored)\b")),
     Pattern("named_build_deliverable", "workshop", "明确能做出来的工件",
-            (PROJECT, r"\b(?:build\w*|built|mak(?:e|es|ing)|made|construct\w*|assembl\w*|from scratch)\b")),
+            (BUILD_DELIVERABLE,)),
     Pattern("makers_diagnostic_fix", "workshop", "工坊物件出问题及修复",
             (MAKER, r"\b(?:fix\w*|repair\w*|wrong|mistake\w*|fail\w*|crack\w*|warp\w*|ruin\w*|split\w*|leak\w*|save\w*)\b")),
     Pattern("material_constraint", "workshop", "用边角料、旧物或有限空间做项目",
@@ -70,7 +77,7 @@ PATTERNS = (
     Pattern("before_after_object", "workshop", "把旧物转成可见的新形态",
             (MAKER, r"\b(?:before and after|from .{1,42} to |turned .{1,50} into |makeover|new life|revamp\w*|transfor\w*)\b")),
     Pattern("owner_origin_story", "operator", "创办/买下生意的经营过程",
-            (BUSINESS,
+            (BUSINESS_CONTEXT,
              r"\b(?:(?:he|she|they|i|we) (?:built|started|bought|launched|sold)|quit (?:my|his|her|their) job|started (?:with|from|out)|first (?:customer|sale|business))\b")),
     Pattern("money_per_operating_period", "operator", "收入/经营金额给出明确时间分母",
             (BUSINESS, MONEY, r"\b(?:a|per|each|every)\s+(?:day|week|month|year)\b|/\s*(?:day|wk|week|mo(?:nth)?|yr|year)\b|\b(?:daily|weekly|monthly|annual(?:ly)?)\b")),
