@@ -41,7 +41,7 @@ PATTERNS = (
     Pattern("cash_vs_book_profit", "cash_flow", "账上收益与手头现金的对照",
             (CASH, r"\b(?:profit\w*|revenue|accruals?|income|sales)\b", COMPARE)),
     Pattern("statements_as_tools", "cash_flow", "把财务报表当成一项读账工具",
-            (r"\b(?:cash flow statement|income statement|balance sheet|p\s*&\s*l|profit and loss)\b",)),
+            (r"\b(?:cash[- ]flow statement|income statement|balance sheet|p\s*&\s*l|profit(?: and |\s*&\s*)loss)\b",)),
     Pattern("cash_due_before_cash_in", "cash_flow", "客户回款晚于付款义务",
             (r"\b(?:net\s*-?\s*\d{2,3}|late payment\w*|unpaid invoice\w*|slow[- ]pay\w*|paid late|payment terms|payment delay\w*|days sales outstanding|collect(?:ing)? (?:overdue )?invoices?|invoice financ\w*|accounts? receivable|waiting (?:to get paid|for (?:cash|payment))|pay\w* (?:comes|is) due before)\b",)),
     Pattern("payroll_pressure", "cash_flow", "工资义务遇到资金压力",

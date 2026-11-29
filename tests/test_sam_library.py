@@ -28,6 +28,10 @@ def cohort(positive=True):
 
 
 class FeaturesTest(unittest.TestCase):
+    def test_statement_spelling_variants(self):
+        for title in ("How to read a cash-flow statement", "Read a Profit & Loss Statement"):
+            self.assertTrue(extract("youtube_long", title, None)["statements_as_tools"])
+
     def test_purchase_without_business_context_is_not_an_owner_origin(self):
         for caption in ("I bought a pair of shoes", "I sold my old couch"):
             self.assertFalse(extract("tiktok", caption, None)["owner_origin_story"])
