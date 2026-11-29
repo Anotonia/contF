@@ -37,7 +37,7 @@
 - **文案 A：** She started a furniture repair business with a paid pickup. The next order had different terms, and that changed what she could afford to take on.
 - **文案 B：** A repair order’s payment terms can change what a small shop can afford to take on. Here’s how to check the dates.
 
-**目标：** 约 70–80 秒。经营者起步标签方向为正但下界贴近 1。先只换文案，同片长、同成片；不把这个试验与长片结果并在一起。
+**目标：** 约 70–80 秒。经营者起步标签修订后未达门槛，这只是探索稿。若另行试验，只换文案，同片长、同成片；不把这个试验与长片结果并在一起。
 
 | 节拍 | 英文旁白 |
 |---|---|

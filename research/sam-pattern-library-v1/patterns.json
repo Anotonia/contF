@@ -100,26 +100,26 @@
         "nominal": {
           "status": "supported",
           "tagged_hits": 16,
-          "tagged_non_hits": 27,
+          "tagged_non_hits": 28,
           "matched_accounts": 8,
           "tagged_hit_accounts": 5,
           "tagged_non_hit_accounts": 6,
           "untagged_hits": 113,
-          "untagged_non_hits": 590,
+          "untagged_non_hits": 589,
           "available": {
             "tagged_hits": 16,
             "untagged_hits": 903,
-            "tagged_non_hits": 27,
-            "untagged_non_hits": 5577,
+            "tagged_non_hits": 28,
+            "untagged_non_hits": 5576,
             "unknown": 0,
             "tagged_accounts": 8
           },
           "hit_tag_share": 0.12403101,
-          "creator_expected_control_tag_share": 0.05984838,
-          "lift": 2.0724204,
+          "creator_expected_control_tag_share": 0.06132494,
+          "lift": 2.02252142,
           "leave_one_creator_out": {
-            "min": 1.63603648,
-            "max": 2.52475587,
+            "min": 1.58659408,
+            "max": 2.43468997,
             "defined": 8,
             "attempted": 8
           },
@@ -128,26 +128,26 @@
         "robust": {
           "status": "supported",
           "tagged_hits": 16,
-          "tagged_non_hits": 27,
+          "tagged_non_hits": 28,
           "matched_accounts": 8,
           "tagged_hit_accounts": 5,
           "tagged_non_hit_accounts": 6,
           "untagged_hits": 106,
-          "untagged_non_hits": 575,
+          "untagged_non_hits": 574,
           "available": {
             "tagged_hits": 16,
             "untagged_hits": 823,
-            "tagged_non_hits": 27,
-            "untagged_non_hits": 5450,
+            "tagged_non_hits": 28,
+            "untagged_non_hits": 5449,
             "unknown": 0,
             "tagged_accounts": 8
           },
           "hit_tag_share": 0.13114754,
-          "creator_expected_control_tag_share": 0.05894273,
-          "lift": 2.2249994,
+          "creator_expected_control_tag_share": 0.06044213,
+          "lift": 2.16980339,
           "leave_one_creator_out": {
-            "min": 1.76779434,
-            "max": 2.59817443,
+            "min": 1.71241866,
+            "max": 2.50653627,
             "defined": 8,
             "attempted": 8
           },
@@ -1009,57 +1009,57 @@
         "score_direction": "negative",
         "nominal": {
           "status": "supported",
-          "tagged_hits": 27,
-          "tagged_non_hits": 238,
-          "matched_accounts": 22,
-          "tagged_hit_accounts": 11,
-          "tagged_non_hit_accounts": 22,
-          "untagged_hits": 273,
-          "untagged_non_hits": 1520,
+          "tagged_hits": 16,
+          "tagged_non_hits": 142,
+          "matched_accounts": 20,
+          "tagged_hit_accounts": 10,
+          "tagged_non_hit_accounts": 20,
+          "untagged_hits": 249,
+          "untagged_non_hits": 1458,
           "available": {
-            "tagged_hits": 27,
-            "untagged_hits": 892,
-            "tagged_non_hits": 238,
-            "untagged_non_hits": 5366,
+            "tagged_hits": 16,
+            "untagged_hits": 903,
+            "tagged_non_hits": 142,
+            "untagged_non_hits": 5462,
             "unknown": 0,
-            "tagged_accounts": 22
+            "tagged_accounts": 20
           },
-          "hit_tag_share": 0.09,
-          "creator_expected_control_tag_share": 0.13244204,
-          "lift": 0.67954252,
+          "hit_tag_share": 0.06037736,
+          "creator_expected_control_tag_share": 0.0825568,
+          "lift": 0.73134327,
           "leave_one_creator_out": {
-            "min": 0.55111303,
-            "max": 0.73241231,
-            "defined": 22,
-            "attempted": 22
+            "min": 0.61188068,
+            "max": 0.82452875,
+            "defined": 20,
+            "attempted": 20
           },
           "below_threshold": []
         },
         "robust": {
           "status": "supported",
-          "tagged_hits": 26,
-          "tagged_non_hits": 238,
-          "matched_accounts": 22,
-          "tagged_hit_accounts": 11,
-          "tagged_non_hit_accounts": 22,
-          "untagged_hits": 244,
-          "untagged_non_hits": 1490,
+          "tagged_hits": 15,
+          "tagged_non_hits": 142,
+          "matched_accounts": 20,
+          "tagged_hit_accounts": 10,
+          "tagged_non_hit_accounts": 20,
+          "untagged_hits": 223,
+          "untagged_non_hits": 1431,
           "available": {
-            "tagged_hits": 26,
-            "untagged_hits": 813,
-            "tagged_non_hits": 238,
-            "untagged_non_hits": 5239,
+            "tagged_hits": 15,
+            "untagged_hits": 824,
+            "tagged_non_hits": 142,
+            "untagged_non_hits": 5335,
             "unknown": 0,
-            "tagged_accounts": 22
+            "tagged_accounts": 20
           },
-          "hit_tag_share": 0.0962963,
-          "creator_expected_control_tag_share": 0.13178115,
-          "lift": 0.73072893,
+          "hit_tag_share": 0.06302521,
+          "creator_expected_control_tag_share": 0.08134673,
+          "lift": 0.77477247,
           "leave_one_creator_out": {
-            "min": 0.58938197,
-            "max": 0.79479646,
-            "defined": 22,
-            "attempted": 22
+            "min": 0.63982052,
+            "max": 0.88820489,
+            "defined": 20,
+            "attempted": 20
           },
           "below_threshold": []
         },
@@ -1458,61 +1458,63 @@
         "label": "创办/买下生意的经营过程",
         "family": "operator",
         "source": "public_text",
-        "status": "supported",
+        "status": "untested",
         "score_direction": "insufficient",
         "nominal": {
-          "status": "supported",
-          "tagged_hits": 10,
-          "tagged_non_hits": 53,
-          "matched_accounts": 21,
-          "tagged_hit_accounts": 7,
-          "tagged_non_hit_accounts": 19,
-          "untagged_hits": 334,
-          "untagged_non_hits": 1659,
+          "status": "untested",
+          "tagged_hits": 5,
+          "tagged_non_hits": 39,
+          "matched_accounts": 13,
+          "tagged_hit_accounts": 4,
+          "tagged_non_hit_accounts": 13,
+          "untagged_hits": 210,
+          "untagged_non_hits": 1002,
           "available": {
-            "tagged_hits": 10,
-            "untagged_hits": 909,
-            "tagged_non_hits": 53,
-            "untagged_non_hits": 5551,
+            "tagged_hits": 5,
+            "untagged_hits": 914,
+            "tagged_non_hits": 39,
+            "untagged_non_hits": 5565,
             "unknown": 0,
-            "tagged_accounts": 21
+            "tagged_accounts": 13
           },
-          "hit_tag_share": 0.02906977,
-          "creator_expected_control_tag_share": 0.03034452,
-          "lift": 0.95799071,
+          "hit_tag_share": 0.02325581,
+          "creator_expected_control_tag_share": 0.03878304,
+          "lift": 0.5996387,
           "leave_one_creator_out": {
-            "min": 0.76639257,
-            "max": 1.13338464,
-            "defined": 21,
-            "attempted": 21
+            "min": 0.46661644,
+            "max": 0.74371895,
+            "defined": 13,
+            "attempted": 13
           },
-          "below_threshold": []
+          "below_threshold": [
+            "tagged_hits"
+          ]
         },
         "robust": {
           "status": "untested",
-          "tagged_hits": 9,
-          "tagged_non_hits": 53,
-          "matched_accounts": 21,
-          "tagged_hit_accounts": 7,
-          "tagged_non_hit_accounts": 19,
-          "untagged_hits": 310,
-          "untagged_non_hits": 1621,
+          "tagged_hits": 4,
+          "tagged_non_hits": 39,
+          "matched_accounts": 13,
+          "tagged_hit_accounts": 4,
+          "tagged_non_hit_accounts": 13,
+          "untagged_hits": 196,
+          "untagged_non_hits": 974,
           "available": {
-            "tagged_hits": 9,
-            "untagged_hits": 830,
-            "tagged_non_hits": 53,
-            "untagged_non_hits": 5424,
+            "tagged_hits": 4,
+            "untagged_hits": 835,
+            "tagged_non_hits": 39,
+            "untagged_non_hits": 5438,
             "unknown": 0,
-            "tagged_accounts": 21
+            "tagged_accounts": 13
           },
-          "hit_tag_share": 0.02821317,
-          "creator_expected_control_tag_share": 0.03026309,
-          "lift": 0.93226338,
+          "hit_tag_share": 0.02,
+          "creator_expected_control_tag_share": 0.03887717,
+          "lift": 0.51444075,
           "leave_one_creator_out": {
-            "min": 0.72509374,
-            "max": 1.11960635,
-            "defined": 21,
-            "attempted": 21
+            "min": 0.39050243,
+            "max": 0.64934547,
+            "defined": 13,
+            "attempted": 13
           },
           "below_threshold": [
             "tagged_hits"
@@ -1520,28 +1522,28 @@
         },
         "robust_examples": [
           {
-            "account": "DavieFogarty",
-            "id": "GpplUUxe2YM",
-            "url": "https://www.youtube.com/watch?v=GpplUUxe2YM",
-            "text": "I bought my parents a house",
-            "views": 1400000,
-            "multiple": 19.8582
-          },
-          {
-            "account": "BusinessExplained",
-            "id": "7IDaW749urA",
-            "url": "https://www.youtube.com/watch?v=7IDaW749urA",
-            "text": "The Story of Emmanuel Nwude and how he sold a Non-Existent Airport",
-            "views": 5900,
-            "multiple": 13.705
-          },
-          {
             "account": "StarterStory",
             "id": "67zh8_yiPh4",
             "url": "https://www.youtube.com/watch?v=67zh8_yiPh4",
             "text": "I Built 3 SaaS Apps to $200K MRR: Here's My Exact Playbook",
             "views": 1100000,
             "multiple": 11.2821
+          },
+          {
+            "account": "CodieSanchezCT",
+            "id": "CSSUx4TuGug",
+            "url": "https://www.youtube.com/watch?v=CSSUx4TuGug",
+            "text": "I Bought 3 Vending Machines… My Earnings SHOCKED Me!",
+            "views": 2200000,
+            "multiple": 6.0773
+          },
+          {
+            "account": "DavieFogarty",
+            "id": "2pLJE6Zy33s",
+            "url": "https://www.youtube.com/watch?v=2pLJE6Zy33s",
+            "text": "My AI Shopify Store Made Its First Sale in 1 Hour",
+            "views": 387000,
+            "multiple": 5.4894
           }
         ]
       },
@@ -3389,62 +3391,66 @@
         "score_direction": "insufficient",
         "nominal": {
           "status": "untested",
-          "tagged_hits": 7,
-          "tagged_non_hits": 18,
-          "matched_accounts": 5,
-          "tagged_hit_accounts": 3,
-          "tagged_non_hit_accounts": 5,
-          "untagged_hits": 66,
-          "untagged_non_hits": 359,
+          "tagged_hits": 5,
+          "tagged_non_hits": 13,
+          "matched_accounts": 3,
+          "tagged_hit_accounts": 2,
+          "tagged_non_hit_accounts": 3,
+          "untagged_hits": 38,
+          "untagged_non_hits": 194,
           "available": {
-            "tagged_hits": 7,
-            "untagged_hits": 420,
-            "tagged_non_hits": 18,
-            "untagged_non_hits": 2754,
+            "tagged_hits": 5,
+            "untagged_hits": 422,
+            "tagged_non_hits": 13,
+            "untagged_non_hits": 2759,
             "unknown": 4,
-            "tagged_accounts": 5
+            "tagged_accounts": 3
           },
-          "hit_tag_share": 0.09589041,
-          "creator_expected_control_tag_share": 0.04177808,
-          "lift": 2.29523259,
+          "hit_tag_share": 0.11627907,
+          "creator_expected_control_tag_share": 0.04547304,
+          "lift": 2.55709889,
           "leave_one_creator_out": {
-            "min": 0.92553559,
-            "max": 2.90389095,
-            "defined": 5,
-            "attempted": 5
+            "min": 0.93768872,
+            "max": 3.2370283,
+            "defined": 3,
+            "attempted": 3
           },
           "below_threshold": [
-            "tagged_hits"
+            "tagged_hits",
+            "matched_accounts",
+            "tagged_hit_accounts"
           ]
         },
         "robust": {
           "status": "untested",
-          "tagged_hits": 7,
-          "tagged_non_hits": 18,
-          "matched_accounts": 5,
-          "tagged_hit_accounts": 3,
-          "tagged_non_hit_accounts": 5,
-          "untagged_hits": 64,
-          "untagged_non_hits": 356,
+          "tagged_hits": 5,
+          "tagged_non_hits": 13,
+          "matched_accounts": 3,
+          "tagged_hit_accounts": 2,
+          "tagged_non_hit_accounts": 3,
+          "untagged_hits": 36,
+          "untagged_non_hits": 192,
           "available": {
-            "tagged_hits": 7,
-            "untagged_hits": 388,
-            "tagged_non_hits": 18,
-            "untagged_non_hits": 2688,
+            "tagged_hits": 5,
+            "untagged_hits": 390,
+            "tagged_non_hits": 13,
+            "untagged_non_hits": 2693,
             "unknown": 4,
-            "tagged_accounts": 5
+            "tagged_accounts": 3
           },
-          "hit_tag_share": 0.09859155,
-          "creator_expected_control_tag_share": 0.04159562,
-          "lift": 2.37023881,
+          "hit_tag_share": 0.12195122,
+          "creator_expected_control_tag_share": 0.04557348,
+          "lift": 2.67592526,
           "leave_one_creator_out": {
-            "min": 0.93270525,
-            "max": 3.07174222,
-            "defined": 5,
-            "attempted": 5
+            "min": 0.94382022,
+            "max": 3.38832487,
+            "defined": 3,
+            "attempted": 3
           },
           "below_threshold": [
-            "tagged_hits"
+            "tagged_hits",
+            "matched_accounts",
+            "tagged_hit_accounts"
           ]
         },
         "robust_examples": [
@@ -3455,14 +3461,6 @@
             "text": "Build a Solid Wood Bed Frame with 2 Tools - Ditch the Metal Bed Frame",
             "views": 220000,
             "multiple": 14.6667
-          },
-          {
-            "account": "steveRamsey",
-            "id": "MJMhEtJaEXY",
-            "url": "https://www.youtube.com/shorts/MJMhEtJaEXY",
-            "text": "The most common cutting mistake beginning woodworkers make #shorts",
-            "views": 998000,
-            "multiple": 6.7891
           },
           {
             "account": "WoodworkingwithWes",
@@ -3821,28 +3819,28 @@
         "nominal": {
           "status": "untested",
           "tagged_hits": 0,
-          "tagged_non_hits": 18,
-          "matched_accounts": 9,
+          "tagged_non_hits": 13,
+          "matched_accounts": 7,
           "tagged_hit_accounts": 0,
-          "tagged_non_hit_accounts": 9,
-          "untagged_hits": 77,
-          "untagged_non_hits": 749,
+          "tagged_non_hit_accounts": 7,
+          "untagged_hits": 46,
+          "untagged_non_hits": 585,
           "available": {
             "tagged_hits": 0,
             "untagged_hits": 427,
-            "tagged_non_hits": 18,
-            "untagged_non_hits": 2754,
+            "tagged_non_hits": 13,
+            "untagged_non_hits": 2759,
             "unknown": 4,
-            "tagged_accounts": 9
+            "tagged_accounts": 7
           },
           "hit_tag_share": 0.0,
-          "creator_expected_control_tag_share": 0.03345112,
+          "creator_expected_control_tag_share": 0.02812987,
           "lift": 0.0,
           "leave_one_creator_out": {
             "min": 0.0,
             "max": 0.0,
-            "defined": 9,
-            "attempted": 9
+            "defined": 7,
+            "attempted": 7
           },
           "below_threshold": [
             "tagged_hits",
@@ -3852,28 +3850,28 @@
         "robust": {
           "status": "untested",
           "tagged_hits": 0,
-          "tagged_non_hits": 18,
-          "matched_accounts": 9,
+          "tagged_non_hits": 13,
+          "matched_accounts": 7,
           "tagged_hit_accounts": 0,
-          "tagged_non_hit_accounts": 9,
-          "untagged_hits": 67,
-          "untagged_non_hits": 716,
+          "tagged_non_hit_accounts": 7,
+          "untagged_hits": 40,
+          "untagged_non_hits": 581,
           "available": {
             "tagged_hits": 0,
             "untagged_hits": 395,
-            "tagged_non_hits": 18,
-            "untagged_non_hits": 2688,
+            "tagged_non_hits": 13,
+            "untagged_non_hits": 2693,
             "unknown": 4,
-            "tagged_accounts": 9
+            "tagged_accounts": 7
           },
           "hit_tag_share": 0.0,
-          "creator_expected_control_tag_share": 0.0362516,
+          "creator_expected_control_tag_share": 0.02857857,
           "lift": 0.0,
           "leave_one_creator_out": {
             "min": 0.0,
             "max": 0.0,
-            "defined": 9,
-            "attempted": 9
+            "defined": 7,
+            "attempted": 7
           },
           "below_threshold": [
             "tagged_hits",
@@ -5660,73 +5658,69 @@
         "score_direction": "insufficient",
         "nominal": {
           "status": "untested",
-          "tagged_hits": 4,
-          "tagged_non_hits": 20,
-          "matched_accounts": 9,
-          "tagged_hit_accounts": 3,
-          "tagged_non_hit_accounts": 8,
-          "untagged_hits": 131,
-          "untagged_non_hits": 519,
+          "tagged_hits": 2,
+          "tagged_non_hits": 9,
+          "matched_accounts": 6,
+          "tagged_hit_accounts": 2,
+          "tagged_non_hit_accounts": 5,
+          "untagged_hits": 89,
+          "untagged_non_hits": 349,
           "available": {
-            "tagged_hits": 4,
-            "untagged_hits": 410,
-            "tagged_non_hits": 20,
-            "untagged_non_hits": 1358,
+            "tagged_hits": 2,
+            "untagged_hits": 412,
+            "tagged_non_hits": 9,
+            "untagged_non_hits": 1369,
             "unknown": 15,
-            "tagged_accounts": 9
+            "tagged_accounts": 6
           },
-          "hit_tag_share": 0.02962963,
-          "creator_expected_control_tag_share": 0.0409725,
-          "lift": 0.72315902,
+          "hit_tag_share": 0.02197802,
+          "creator_expected_control_tag_share": 0.02340246,
+          "lift": 0.9391328,
           "leave_one_creator_out": {
-            "min": 0.48884374,
-            "max": 0.9582803,
-            "defined": 9,
-            "attempted": 9
+            "min": 0.4695664,
+            "max": 1.37830956,
+            "defined": 6,
+            "attempted": 6
           },
           "below_threshold": [
-            "tagged_hits"
+            "tagged_hits",
+            "tagged_non_hits",
+            "tagged_hit_accounts"
           ]
         },
         "robust": {
           "status": "untested",
-          "tagged_hits": 4,
-          "tagged_non_hits": 20,
-          "matched_accounts": 9,
-          "tagged_hit_accounts": 3,
-          "tagged_non_hit_accounts": 8,
-          "untagged_hits": 131,
-          "untagged_non_hits": 519,
+          "tagged_hits": 2,
+          "tagged_non_hits": 9,
+          "matched_accounts": 6,
+          "tagged_hit_accounts": 2,
+          "tagged_non_hit_accounts": 5,
+          "untagged_hits": 89,
+          "untagged_non_hits": 349,
           "available": {
-            "tagged_hits": 4,
-            "untagged_hits": 410,
-            "tagged_non_hits": 20,
-            "untagged_non_hits": 1358,
+            "tagged_hits": 2,
+            "untagged_hits": 412,
+            "tagged_non_hits": 9,
+            "untagged_non_hits": 1369,
             "unknown": 15,
-            "tagged_accounts": 9
+            "tagged_accounts": 6
           },
-          "hit_tag_share": 0.02962963,
-          "creator_expected_control_tag_share": 0.0409725,
-          "lift": 0.72315902,
+          "hit_tag_share": 0.02197802,
+          "creator_expected_control_tag_share": 0.02340246,
+          "lift": 0.9391328,
           "leave_one_creator_out": {
-            "min": 0.48884374,
-            "max": 0.9582803,
-            "defined": 9,
-            "attempted": 9
+            "min": 0.4695664,
+            "max": 1.37830956,
+            "defined": 6,
+            "attempted": 6
           },
           "below_threshold": [
-            "tagged_hits"
+            "tagged_hits",
+            "tagged_non_hits",
+            "tagged_hit_accounts"
           ]
         },
         "robust_examples": [
-          {
-            "account": "salvagedbysammie",
-            "id": "7407836113726868778",
-            "url": "https://www.tiktok.com/@salvagedbysammie/video/7407836113726868778",
-            "text": "Let’s modernize this $100 thrifted dresser!  If you’re new here, HI! I’m Sammie, and I’m a Navy wife & SAHM who makes money from home by flipping furniture. If you want to learn how to do the same, head to the link in my bi0 for my guide to buying, flipping, and selling furniture for profit! 💸  I grabbed this dresser for just $100, and knew it had SO MUCH POTENTIAL. The dark wood wasn’t my style, so we gave it a full makeover, and now it’s ready to sell! Let me know what you think in the comments!  #diy #furnituremakeover #furnitureflip",
-            "views": 783600,
-            "multiple": 22.3886
-          },
           {
             "account": "blacktailstudio",
             "id": "7570036071682133279",
@@ -5736,12 +5730,12 @@
             "multiple": 11.9808
           },
           {
-            "account": "upflipofficial",
-            "id": "7689079105819528461",
-            "url": "https://www.tiktok.com/@upflipofficial/video/7689079105819528461",
-            "text": "A desk job isn’t the only path to making good money. Blue-collar businesses solve problems people constantly need fixed, cleaned, installed, or maintained. And for the right owner, those skills can become a business of their own. All ideas are based on industry data and verified market sources. #ad Paid partnership with Bizee #bluecollar #businessideas #smallbusiness #entrepreneur #upflip",
-            "views": 11500,
-            "multiple": 3.8244
+            "account": "salvagedbysammie",
+            "id": "7364906120705756462",
+            "url": "https://www.tiktok.com/@salvagedbysammie/video/7364906120705756462",
+            "text": "#ad #cabotstainpartner Raise your hand if you’re a mom who needs a break from parenting this spring:  🙋🏼‍♀️  I built Charlie this picnic table that doubles as a sand box / sensory bin, to help keep her occupied this Summer. Because let’s be honest… sometimes I just want 5 extra mins to drink my morning coffee or to pull weeds in peace.  I ran to Lowe’s and grabbed some boards and @Cabot Stain Solid Stain in the color “pacific” (the most beautiful teal-blue!) My favorite part is how easily it transitions from a play area to a table, just by adding the top back on! And if you don’t want sand inside, it could easily be used as a storage box for all those outdoor toys!  Let me know what you think in the comments! Make sure to follow along so you don’t miss our backyard makeover! #diy #kids #outdoordiy",
+            "views": 124900,
+            "multiple": 3.5686
           }
         ]
       },
@@ -6109,73 +6103,69 @@
         "label": "创办/买下生意的经营过程",
         "family": "operator",
         "source": "public_text",
-        "status": "supported",
-        "score_direction": "positive",
+        "status": "untested",
+        "score_direction": "insufficient",
         "nominal": {
-          "status": "supported",
-          "tagged_hits": 12,
-          "tagged_non_hits": 30,
-          "matched_accounts": 10,
-          "tagged_hit_accounts": 5,
-          "tagged_non_hit_accounts": 9,
-          "untagged_hits": 177,
-          "untagged_non_hits": 529,
+          "status": "untested",
+          "tagged_hits": 9,
+          "tagged_non_hits": 27,
+          "matched_accounts": 8,
+          "tagged_hit_accounts": 4,
+          "tagged_non_hit_accounts": 7,
+          "untagged_hits": 153,
+          "untagged_non_hits": 410,
           "available": {
-            "tagged_hits": 12,
-            "untagged_hits": 402,
-            "tagged_non_hits": 30,
-            "untagged_non_hits": 1348,
+            "tagged_hits": 9,
+            "untagged_hits": 405,
+            "tagged_non_hits": 27,
+            "untagged_non_hits": 1351,
             "unknown": 15,
-            "tagged_accounts": 10
+            "tagged_accounts": 8
           },
-          "hit_tag_share": 0.06349206,
-          "creator_expected_control_tag_share": 0.05341468,
-          "lift": 1.18866315,
+          "hit_tag_share": 0.05555556,
+          "creator_expected_control_tag_share": 0.05810115,
+          "lift": 0.95618689,
           "leave_one_creator_out": {
-            "min": 1.0071633,
-            "max": 1.80464702,
-            "defined": 10,
-            "attempted": 10
+            "min": 0.61757921,
+            "max": 1.47809122,
+            "defined": 8,
+            "attempted": 8
           },
-          "below_threshold": []
+          "below_threshold": [
+            "tagged_hits"
+          ]
         },
         "robust": {
-          "status": "supported",
-          "tagged_hits": 12,
-          "tagged_non_hits": 30,
-          "matched_accounts": 10,
-          "tagged_hit_accounts": 5,
-          "tagged_non_hit_accounts": 9,
-          "untagged_hits": 177,
-          "untagged_non_hits": 529,
+          "status": "untested",
+          "tagged_hits": 9,
+          "tagged_non_hits": 27,
+          "matched_accounts": 8,
+          "tagged_hit_accounts": 4,
+          "tagged_non_hit_accounts": 7,
+          "untagged_hits": 153,
+          "untagged_non_hits": 410,
           "available": {
-            "tagged_hits": 12,
-            "untagged_hits": 402,
-            "tagged_non_hits": 30,
-            "untagged_non_hits": 1348,
+            "tagged_hits": 9,
+            "untagged_hits": 405,
+            "tagged_non_hits": 27,
+            "untagged_non_hits": 1351,
             "unknown": 15,
-            "tagged_accounts": 10
+            "tagged_accounts": 8
           },
-          "hit_tag_share": 0.06349206,
-          "creator_expected_control_tag_share": 0.05341468,
-          "lift": 1.18866315,
+          "hit_tag_share": 0.05555556,
+          "creator_expected_control_tag_share": 0.05810115,
+          "lift": 0.95618689,
           "leave_one_creator_out": {
-            "min": 1.0071633,
-            "max": 1.80464702,
-            "defined": 10,
-            "attempted": 10
+            "min": 0.61757921,
+            "max": 1.47809122,
+            "defined": 8,
+            "attempted": 8
           },
-          "below_threshold": []
+          "below_threshold": [
+            "tagged_hits"
+          ]
         },
         "robust_examples": [
-          {
-            "account": "entrepreneur",
-            "id": "7706221634708933901",
-            "url": "https://www.tiktok.com/@entrepreneur/video/7706221634708933901",
-            "text": "Brian Troupe was 15 when he set up an ice cream stand at the end of a pier and sold nothing. So he bought a small boat and brought the ice cream to boaters, and this summer his business broke $25,000 in gross sales. This is the story of Troupe’s Treats.",
-            "views": 23100,
-            "multiple": 132.7586
-          },
           {
             "account": "starterstory",
             "id": "7700634900499582221",
@@ -6191,6 +6181,14 @@
             "text": "They started with a $4,000 truck. Now their #junkremoval business is on track to make $5 million in 2026. #smallbusiness #sidehustle #entrepreneurship",
             "views": 108800,
             "multiple": 30.4762
+          },
+          {
+            "account": "entrepreneur",
+            "id": "7708077081992695053",
+            "url": "https://www.tiktok.com/@entrepreneur/video/7708077081992695053",
+            "text": "A three-day pop-up told Megha Rao it was time to stop bootstrapping. She'd spent close to 10 years building holiCHIC, the clothing brand she started by mixing her mother's saris with denim and leather, into a seven-figure business. After months of cold calling, she got a pop-up at Nordstrom's New York flagship right before Diwali in 2023. Sales beat expectations, and that turned into an online partnership. In May 2026, one angel investor wrote the entire $1.5 million seed check after two meetings. Sales are up 47% since. Megha's rule: \"Don't raise money to find momentum. Raise money to fuel it.\"",
+            "views": 4804,
+            "multiple": 27.6092
           }
         ]
       },
