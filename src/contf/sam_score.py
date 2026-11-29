@@ -2,7 +2,8 @@ from collections import defaultdict
 from math import isfinite, log2
 import re
 
-from .sam_features import PATTERNS, TRACKS, extract
+from .sam_features import PATTERNS, TRACKS, extract, tag_fingerprint
+from .sam_library import PATTERN_LIBRARY_SCHEMA_VERSION
 
 
 def conservative_lift(record):
@@ -27,7 +28,9 @@ def evidence_view(key, record):
 
 
 def score_track(library, track, title="", concept="", duration=None):
-    if (track not in TRACKS or library["schema_version"] != 1 or
+    if not isinstance(library, dict) or library.get("tag_fingerprint") != tag_fingerprint():
+        raise ValueError("missing or mismatched tag fingerprint; rebuild patterns.json with sam-patterns build")
+    if (track not in TRACKS or library.get("schema_version") != PATTERN_LIBRARY_SCHEMA_VERSION or
             set(library["tracks"].get(track, {})) != {p.id for p in PATTERNS}):
         raise ValueError("incompatible library schema or track")
     if duration is not None and (not isfinite(duration) or duration <= 0 or duration != int(duration)):

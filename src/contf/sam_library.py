@@ -5,11 +5,12 @@ import hashlib
 import json
 from statistics import median
 
-from .sam_features import PATTERNS, TRACKS, extract
+from .sam_features import PATTERNS, TRACKS, extract, tag_fingerprint
 
 
 MIN_CREATOR_VIDEOS = 10
 HIT_MULTIPLE = 3
+PATTERN_LIBRARY_SCHEMA_VERSION = 2
 SUPPORT = {
     "tagged_hits": 10,
     "tagged_non_hits": 10,
@@ -230,6 +231,7 @@ def build(source, out):
         "breakout_multiple": HIT_MULTIPLE, "tracks": base,
     })
     write_json(out / "patterns.json", {
-        "schema_version": 1, "input_sha256": hashes, "support_threshold": SUPPORT, "tracks": tracks,
+        "schema_version": PATTERN_LIBRARY_SCHEMA_VERSION, "tag_fingerprint": tag_fingerprint(),
+        "input_sha256": hashes, "support_threshold": SUPPORT, "tracks": tracks,
     })
     return base, tracks

@@ -1,6 +1,7 @@
 """SYNTHETIC fixtures for the offline Sam peer pattern library."""
 from contextlib import redirect_stdout
 import csv
+from dataclasses import replace
 from io import StringIO
 import json
 from pathlib import Path
@@ -9,8 +10,11 @@ import unittest
 from unittest.mock import patch
 
 from contf.cli import main
-from contf.sam_features import PATTERNS, TIKTOK_LEAD_CHARS, TRACKS, extract
-from contf.sam_library import Observation, Video, assess, baseline, compare, evidence_direction, pattern_library, write_json
+from contf.sam_features import PATTERNS, TIKTOK_LEAD_CHARS, TRACKS, extract, tag_fingerprint
+from contf.sam_library import (
+    PATTERN_LIBRARY_SCHEMA_VERSION, Observation, Video, assess, baseline, compare, evidence_direction,
+    pattern_library, write_json,
+)
 from contf.sam_score import score_track
 
 
@@ -131,9 +135,24 @@ class ScorerTest(unittest.TestCase):
                 Observation(r.video, r.hit, r.robust, r.borderline, r.multiple,
                             {p.id: r.features.get(p.id) for p in PATTERNS}) for r in rows
             ])
-        self.library = {"schema_version": 1, "tracks": {"youtube_long": patterns(positive),
-                                                        "tiktok": patterns(negative),
-                                                        "instagram": patterns([])}}
+        self.library = {
+            "schema_version": PATTERN_LIBRARY_SCHEMA_VERSION,
+            "tag_fingerprint": tag_fingerprint(),
+            "tracks": {
+                "youtube_long": patterns(positive), "tiktok": patterns(negative), "instagram": patterns([]),
+            },
+        }
+
+    def test_score_rejects_a_different_rule_with_the_same_pattern_ids(self):
+        revised = (replace(PATTERNS[0], terms=(r"\bsynthetic\b",)), *PATTERNS[1:])
+        with patch("contf.sam_features.PATTERNS", revised), self.assertRaisesRegex(ValueError, "rebuild patterns.json"):
+            score_track(self.library, "youtube_long", "Read a balance sheet")
+
+    def test_score_rejects_legacy_library_with_no_tag_fingerprint(self):
+        legacy = {**self.library, "schema_version": 1}
+        del legacy["tag_fingerprint"]
+        with self.assertRaisesRegex(ValueError, "missing or mismatched tag fingerprint"):
+            score_track(legacy, "youtube_long", "Read a balance sheet")
 
     def test_score_is_track_specific_and_irrelevant_concept_not_mixed(self):
         title = "Read a balance sheet"

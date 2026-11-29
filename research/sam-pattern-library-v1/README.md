@@ -53,6 +53,6 @@
 | `src/contf/sam_replay.py` / `tests/test_sam_library.py` | 离线逐字节重放与单元测试 |
 | PATTERNS.md / SCRIPTS.md | 中文结论与英文原创拍摄稿 |
 
-两个 JSON 合约均为 `schema_version: 1`，不属于自有流量的 observation 合约。`baselines.json` 以轨道为键，含轨道、同类分组及创作者计数，无法估算的比率为 `null`；`patterns.json` 以轨道、模式 ID 为键，含计数、名义和稳健比较、逐一去账号区间及公开参考案例，附全局支持门槛；低于门槛的点估计不会进入评分。
+两个 JSON 合约均不属于自有流量的 observation 合约。`baselines.json`（`schema_version: 1`）以轨道为键，含轨道、同类分组及创作者计数，无法估算的比率为 `null`；`patterns.json`（`schema_version: 2`）以轨道、模式 ID 为键，含计数、名义和稳健比较、逐一去账号区间及公开参考案例，附全局支持门槛；低于门槛的点估计不会进入评分。评分要求 `tag_fingerprint` 与当前标签定义一致；缺失或不匹配时须用当前代码重建。指纹涵盖规则表、轨道、TikTok 字符上限及文本预处理版本；修改文本预处理时须更新 `TEXT_LEAD_VERSION`。
 
 **下一步：** 由内容负责人先审核[长片稿](SCRIPTS.md)和示例账本，获批后固定 Sam 频道、成片、时长及缩略图，只比较两个英文标题。预先记录假设、版本、参考链接、主题/钩子/冲突/回报；模型与成本如未产生或未知则不假造。按实际发布年龄记录 24/72/168 小时观察和流量来源；有条件时报告同口径展示、CTR 与观看时长，无可比数据则保留 insufficient-data；没有随机分配就不作因果解读。Shorts 和 TikTok 的候选另行验证。

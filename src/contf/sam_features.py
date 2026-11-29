@@ -1,10 +1,13 @@
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+import hashlib
+import json
 import re
 import unicodedata
 
 
 TRACKS = ("youtube_long", "youtube_shorts", "tiktok", "instagram")
 TIKTOK_LEAD_CHARS = 180
+TEXT_LEAD_VERSION = 1
 
 
 @dataclass(frozen=True)
@@ -97,6 +100,17 @@ PATTERNS = (
     Pattern("5_to_18m", "duration", "5–18 分钟", seconds=(300, 1080)),
     Pattern("over_18m", "duration", "超过 18 分钟", seconds=(1081, None)),
 )
+
+
+def tag_fingerprint():
+    definitions = {
+        "patterns": [asdict(pattern) for pattern in PATTERNS],
+        "tracks": TRACKS,
+        "tiktok_lead_chars": TIKTOK_LEAD_CHARS,
+        "text_lead_version": TEXT_LEAD_VERSION,
+    }
+    encoded = json.dumps(definitions, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def text_lead(track, text):

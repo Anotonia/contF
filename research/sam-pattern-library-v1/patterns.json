@@ -1,5 +1,6 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "tag_fingerprint": "f5d5adc144e164aae958a989fb1d61d760d4def408f292caa60d5c84f7d65cd8",
   "input_sha256": {
     "youtube_long.csv": "9a095e66fbdb7c7bca33faaa7f24500cfb2e98a3056d01b6754b2f2836562fe8",
     "youtube_shorts.csv": "46808c0c537ab4e2d97b28f0d676d2d8b6c21d69fa86b7d0b86965255c79d9b8",
