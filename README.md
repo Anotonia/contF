@@ -42,6 +42,7 @@ contF connects those three missing loops. It does **not** promise guaranteed vir
 - [CHANGELOG.md](CHANGELOG.md) — released capabilities and explicit non-goals
 - [docs/daily-operations.md](docs/daily-operations.md) — repeatable daily research and review
 - [research/](research/) — sourced research notes
+- [Sam’s Cash Desk pattern library](research/sam-pattern-library-v1/README.md) — independent peer research and offline build, score, and replay
 - [templates/](templates/) — reusable study / experiment / review records
 - [data/schemas/](data/schemas/) — machine-readable contracts
 - [data/examples/](data/examples/) — explicitly synthetic fixtures only
