@@ -60,17 +60,31 @@ def fingerprint(spec: dict) -> str:
 
 
 def two_bone_ik(origin: tuple[float, float], target: tuple[float, float], upper: float, lower: float, bend: int = 1):
-    """Return elbow and wrist. Clamp unreachable targets without NaNs."""
-    if upper <= 0 or lower <= 0 or bend not in (-1, 1):
+    """Return elbow and wrist; reject invalid or unrepresentable poses."""
+    if any(not isinstance(point, (tuple, list)) or len(point) != 2 for point in (origin, target)):
+        raise ValueError("IK requires two-dimensional points")
+    values = (*origin, *target, upper, lower)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in values):
+        raise ValueError("invalid limb")
+    try:
+        finite = all(math.isfinite(v) for v in values)
+    except OverflowError:
+        finite = False
+    if not finite or upper <= 0 or lower <= 0 or isinstance(bend, bool) or bend not in (-1, 1):
         raise ValueError("invalid limb")
     dx, dy = target[0] - origin[0], target[1] - origin[1]
     distance = math.hypot(dx, dy)
+    scale = max(upper, lower)
+    u, l = upper / scale, lower / scale
+    if not math.isfinite(distance) or min(u, l) < 1e-8:
+        raise ValueError("unsupported limb scale")
+    d = min(max(distance / scale, abs(u - l)), u + l)
     angle = math.atan2(dy, dx) if distance else 0.0
-    effective = min(max(distance, abs(upper - lower) + 1e-9), upper + lower - 1e-9)
-    cosine = max(-1.0, min(1.0, (upper * upper + effective * effective - lower * lower) / (2 * upper * effective)))
-    elbow_angle = angle + bend * math.acos(cosine)
-    elbow = (origin[0] + upper * math.cos(elbow_angle), origin[1] + upper * math.sin(elbow_angle))
-    wrist = (origin[0] + effective * math.cos(angle), origin[1] + effective * math.sin(angle))
+    offset = math.pi / 2 if d == 0 else math.acos(max(-1., min(1., ((u-l)*(u+l)+d*d)/(2*u*d))))
+    elbow = (origin[0]+upper*math.cos(angle+bend*offset), origin[1]+upper*math.sin(angle+bend*offset))
+    wrist = (origin[0]+scale*d*math.cos(angle), origin[1]+scale*d*math.sin(angle))
+    if not all(math.isfinite(v) for v in (*elbow, *wrist)) or not math.isclose(math.dist(origin, elbow), upper, rel_tol=1e-6) or not math.isclose(math.dist(elbow, wrist), lower, rel_tol=1e-6):
+        raise ValueError("unrepresentable pose")
     return elbow, wrist
 
 
