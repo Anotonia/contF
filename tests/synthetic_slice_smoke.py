@@ -35,20 +35,26 @@ def main():
                 "reviewer": "SYNTHETIC independent human reviewer",
                 "manual_review": {key: "pass" for key in REQUIRED_REVIEW}}
     (root / "approval.json").write_text(json.dumps(approval, indent=2) + "\n")
+    receipt2 = dict(receipt, shot_id="S02", fingerprint=build_jobs(project, root, **settings)["jobs"][1]["fingerprint"])
+    approval2 = dict(approval, shot_id="S02", fingerprint=receipt2["fingerprint"])
+    (root / "receipt2.json").write_text(json.dumps(receipt2, indent=2) + "\n")
+    (root / "approval2.json").write_text(json.dumps(approval2, indent=2) + "\n")
     command = ["contf", "slice", str(root / "project.json"), "--root", str(root),
                "--out", str(root / "out"), "--width", "320", "--height", "180", "--fps", "8"]
     for index in range(2):
-        extra = ["--receipt", str(root / "receipt.json"), "--approval", str(root / "approval.json")] if index == 0 else []
+        extra = ["--receipt", str(root / "receipt.json"), "--approval", str(root / "approval.json"), "--receipt", str(root / "receipt2.json"), "--approval", str(root / "approval2.json")] if index == 0 else []
         report = json.loads(subprocess.check_output(command + extra, text=True))
         (root / f"run-{index + 1}.json").write_text(json.dumps(report, indent=2) + "\n")
         totals = report["audit"]["totals"]
-        assert totals["counts_by_state"] == {"accepted": 1, "awaiting-human-approval": 15}, totals
-        assert totals["known_cost_sum"] == 3 and totals["unknown_cost_count"] == 0, totals
-        assert totals["not_produced_count"] == 15, totals
+        assert totals["counts_by_state"] == {"accepted": 2, "awaiting-human-approval": 14}, totals
+        assert totals["known_cost_sum"] == 6 and totals["unknown_cost_count"] == 0, totals
+        assert totals["not_produced_count"] == 14, totals
         assert totals["cost_per_accepted_minute"] == 15.0, totals
         assert not report["audit"]["published"] and not report["audit"]["is_final_video"]
         queue = json.loads((root / "out/queue.json").read_text())
         assert queue["jobs"][0]["media_receipt"]["approval"] == approval
+        assert queue["jobs"][1]["state"] == "accepted", queue["jobs"][1]
+        assert queue["jobs"][1]["media_receipt"]["approval"] == approval2
         assert report["render"]["rendered_count"] == (16 if index == 0 else 0), report
         assert report["render"]["reused_count"] == (0 if index == 0 else 16), report
         print(f"Run {index + 1}: rendered={report['render']['rendered_count']} reused={report['render']['reused_count']}")
@@ -72,6 +78,10 @@ def main():
     fourth = json.loads(subprocess.check_output(command, text=True))
     assert fourth["render"]["rendered_count"] == 0, fourth
     assert fourth["render"]["reused_count"] == 16, fourth
+    (root / "run-4.json").write_text(json.dumps(fourth, indent=2) + "\n")
+    queue = json.loads((root / "out/queue.json").read_text())
+    assert queue["jobs"][0]["media_receipt"]["approval"] == approval
+    assert queue["jobs"][1]["state"] == "awaiting-human-approval"
     print("SYNTHETIC single-shot change: S02 rerendered, 15 reused; repeat 16 reused")
     assert (root / "out/preview.mp4").stat().st_size > 0
     print(json.dumps(totals, indent=2))
